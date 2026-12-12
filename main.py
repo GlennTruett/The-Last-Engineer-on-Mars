@@ -1,9 +1,6 @@
 # Imports the rooms from the rooms.py file so that I don't have to change my code if I used just "import rooms"
 from rooms import rooms 
-# create inital variables for health, oxygen, and score
-health = 0
-oxygen = 0
-score = 0
+
 # Create variables for Easy difficulty the user's Health, oxygen of the colony, and the score.
 ehealth = 100
 eoxygen = 100
@@ -16,12 +13,7 @@ mscore = 0
 hhealth = 80
 hoxygen = 50
 hscore = 0
-# creating a current location variable
-currentLocation = "Main Control Room"
-userName = "Joe"
-controlRoomChoice = "A"
-difficulty = "Easy"
-batteryPower = 18
+
 #Create a function to display the current statistics of the user
 # This function will take the user's choice of difficulty and assign the appropriate starting stats
 def difficulty_stats(health, oxygen, score, difficulty, batteryPower):
@@ -63,6 +55,51 @@ def display_statistics(health, oxygen, score, batteryPower):
     print(f"Score {score}")
     print(f"Battery Power: {batteryPower}%")
 # Create an adventure sim
+
+#This is the first function that will becalled when the program is run.
+#It will call all of the other functions in the correct order to run the simulation.
+#This will make our program more organized and easier to read.
+def main():
+        # Initialize the starting game variables.
+        health = 0
+        oxygen = 0
+        score = 0
+        currentLocation = "Main Control Room"
+        userName = "Joe"
+        controlRoomChoice = "A"
+        difficulty = "Easy"
+        batteryPower = 18
+        # Display the title of the adventure sim
+        display_title()
+        userName = display_introduction(userName)
+        gameInstructions()
+        health, oxygen, score, difficulty, batteryPower = choseDifficulty(health, oxygen, score, difficulty, batteryPower, userName)
+        health, oxygen, score, difficulty, batteryPower = Level1(controlRoomChoice, health, oxygen, score, difficulty, batteryPower)
+        #First level is complete
+        print("""\nEnd of Darkness in the Control room\n
+        The control room falls quiet as you assess the consequences of your decision.\n
+        Your engineering console updates your current health, the colony's oxygen reserves, and your mission score.\n
+        Mission Status: Scenario 1 of 10 Complete\n
+        The next emergency awaits.\n
+        Next Level: The Oxygen Crisis \n""")
+
+        input("Press Enter to continue...")
+        print("_" * 80)
+        print(rooms[currentLocation]["exit"])
+        destination = input("Where would you like to go: ").strip()
+        while destination not in rooms[currentLocation]["exit"]:
+
+            print("Invalid destination. Please choose a valid room.")
+            destination = input("Where would you like to go: ").strip()
+       
+        currentLocation = destination
+        print(f"You have moved to the {currentLocation}.")
+        # End of simulation should always be at the end
+        print("\n")
+        print("This is the end of the current simulation. More content will be added in the future\n\n")
+        input("Press Enter to End Simulation")        
+        # End of main function
+
 #  First Let's display the title of the sim
 def display_title():
     print("  \n\n    ")
@@ -71,8 +108,7 @@ def display_title():
     print("============================================================\n\n")
  #prints the title of the Game
     print("THE LAST ENGINEER ON MARS\n")
-# Display the title of the adventure sim
-display_title()
+
 # Lets print out the introduction to the sim
 # I will be using \n to create new lines
 def display_introduction(userName):
@@ -122,7 +158,7 @@ def display_introduction(userName):
     """)
     return userName
 #Now run the introduction
-userName = display_introduction(userName)
+
 
 # Now print out the game instructions for our user
 def gameInstructions():
@@ -139,10 +175,9 @@ def gameInstructions():
     Your final score will help determine the outcome of your mission.
     Choose carefully, Engineer. The survival of Ares Colony is in your hands.\n
     """) 
-gameInstructions()
 
-# the user choses the dificulty which only affects the initial stats of health, oxygen, and score
-def choseDifficulty(health, oxygen, score, difficulty, batteryPower):
+# the user choses the difficulty which only affects the initial stats of health, oxygen, and score
+def choseDifficulty(health, oxygen, score, difficulty, batteryPower, userName):
     difficulty = input("What level of difficulty do you choose A. Easy B. Medium. C. Hard ").strip().upper() 
     print("\n")
     while difficulty not in ("A", "B", "C"):
@@ -155,8 +190,6 @@ def choseDifficulty(health, oxygen, score, difficulty, batteryPower):
     input("Press Enter to continue...")
     print("_" * 80)
     return health, oxygen, score, difficulty, batteryPower
-#now run choseDifficulty
-health, oxygen, score, difficulty, batteryPower = choseDifficulty(health, oxygen, score, difficulty, batteryPower)
 
 #starts Level 1
 def Level1(controlRoomChoice, health, oxygen, score, difficulty, batteryPower):
@@ -232,28 +265,7 @@ def Level1(controlRoomChoice, health, oxygen, score, difficulty, batteryPower):
         health, oxygen, score, difficulty, batteryPower = update_stats(health, oxygen, score, difficulty, batteryPower)
         display_statistics(health, oxygen, score, batteryPower)
     return health, oxygen, score, difficulty, batteryPower
-health, oxygen, score, difficulty, batteryPower = Level1(controlRoomChoice, health, oxygen, score, difficulty, batteryPower)
-#First level is complete
-print("""\nEnd of Darkness in the Control room\n
-        The control room falls quiet as you assess the consequences of your decision.\n
-        Your engineering console updates your current health, the colony's oxygen reserves, and your mission score.\n
-        Mission Status: Scenario 1 of 10 Complete\n
-        The next emergency awaits.\n
-        Next Level: The Oxygen Crisis \n""")
 
-input("Press Enter to continue...")
-print("_" * 80)
-print(rooms[currentLocation]["exit"])
-destination = input("Where would you like to go: ").strip()
-while destination not in rooms[currentLocation]["exit"]:
-
-        print("Invalid destination. Please choose a valid room.")
-        destination = input("Where would you like to go: ").strip()
-       
-currentLocation = destination
-print(f"You have moved to the {currentLocation}.")
-# End of simulation should always be at the end
-print("\n")
-print("This is the end of the current simulation. More content will be added in the future\n\n")
-input("Press Enter to End Simulation")
-
+if __name__ == "__main__":
+    #call the main function to start the game.
+    main()

@@ -61,6 +61,52 @@ python main_OOP.py
 
 Enter the engineer's name, select a difficulty level, and begin the mission.
 
+## Unit Testing
+
+Unit testing was implemented using the pytest testing framework to verify the functionality of the original function-based version of the game (`main.py`).
+
+The original program was restructured using a main function and an entry-point condition to allow individual functions to be imported and tested without launching the game.
+
+A separate test file, `test_main.py`, was created to perform ten individual unit tests.
+
+### Test Coverage
+
+| Function Tested | Number of Tests | Result |
+|---|---:|---|
+| Statistics Display | 4 | PASSED |
+| Difficulty Settings | 3 | PASSED |
+| Statistics Updates | 3 | PASSED |
+| **Total** | **10** | **PASSED** |
+
+### Testing Requirements
+
+- Python 3
+- pytest
+
+To install pytest:
+
+```bash
+python -m pip install pytest
+```
+
+### Running the Unit Tests
+
+Run the following command from the directory containing the test file:
+
+```bash
+python -m pytest -v
+```
+
+### Test Results
+
+- Total tests: 10
+- Passed: 10
+- Failed: 0
+- Success rate: 100%
+- Execution time: 0.03 seconds
+
+All ten unit tests passed successfully, verifying the expected behavior of the tested statistics display, difficulty settings, and statistical calculations.
+
 ## Developer
 
 Glenn Truett
