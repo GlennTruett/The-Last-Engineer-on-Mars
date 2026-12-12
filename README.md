@@ -50,7 +50,7 @@ The gauges automatically update following each decision and display system condi
 
 - Python 3
 - Tkinter
-
+- Pygame
 ## Running the Game
 
 Run the following command from the project directory:
@@ -106,6 +106,55 @@ python -m pytest -v
 - Execution time: 0.03 seconds
 
 All ten unit tests passed successfully, verifying the expected behavior of the tested statistics display, difficulty settings, and statistical calculations.
+
+## Enhanced Gameplay – Emergency Alarm System
+
+The graphical user interface was enhanced by implementing an interactive audiovisual emergency alarm system to improve the player's experience and increase gameplay immersion.
+
+### Emergency Alarm Features
+
+- Animated rotating red emergency beacon.
+- Synchronized sweeping red light projection.
+- Custom-generated science-fiction emergency alarm sound.
+- Continuous audio playback.
+- Interactive ALARM SILENCE and ALARM ENABLE toggle button.
+- Independent operation of the visual and audible alarm systems.
+
+### Python Libraries and Modules
+
+The following additional libraries and modules were imported to enhance the game:
+
+| Library | Purpose |
+|---|---|
+| math | Calculates light rotation, beam movement, and audio waveforms. |
+| pygame | Controls audio playback, volume, looping, and alarm silencing. |
+| wave | Generates the custom WAV audio file. |
+| struct | Converts calculated audio samples into binary audio data. |
+| os | Checks whether the generated audio file already exists. |
+
+### Animation and Sound Generation
+
+The rotating emergency beacon uses trigonometric calculations and Tkinter's after() method to animate the light without interrupting gameplay.
+
+The emergency alarm sound is generated programmatically using mathematical waveforms, combining an oscillating 1,200 Hz warning tone with a 1,800 Hz electronic beep.
+
+The alarm sound file is automatically generated if it does not already exist. No external sound recordings or animation files are required.
+
+### Interactive Alarm Controls
+
+The audible alarm automatically activates when the game launches. The player can silence or reactivate the audible alarm using the GUI toggle button while the visual emergency beacon remains active.
+
+### Additional Installation Requirements
+
+Pygame must be installed before running the enhanced OOP version of the game.
+
+```bash
+python -m pip install pygame
+```
+
+### Implementation Results
+
+The emergency alarm system was successfully implemented and tested without modifying the existing object-oriented classes, scenario logic, or statistical calculations.
 
 ## Developer
 

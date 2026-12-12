@@ -7,7 +7,15 @@ import tkinter as tk
 from tkinter import messagebox
 #Importing the random library will allow me to do random things in my code.
 import random
-from turtle import title 
+#This imports the math library for calculating the rotation of the emergency alarm light.
+import math
+#This imports pygame to control the emergency alarm sound.
+import pygame
+#These libraries will allow me to generate a custom emergency alarm sound.
+import wave
+import struct
+import os
+
 #########################This is the end of my import section####################################################
 
 ######################This is the start of my class section######################################################
@@ -316,6 +324,174 @@ terminalHeader = tk.Label(
     fg="silver"
 )
 terminalHeader.pack(pady=(0, 10))
+
+#This will create the canvas for the rotating emergency alarm light.
+alarmLight = tk.Canvas(
+    root,
+    width=300,
+    height=100,
+    bg="#555B61",
+    highlightthickness=0
+)
+
+#This will create the outer projection of the rotating red light.
+outerLightBeam = alarmLight.create_polygon(
+    150, 40, 290, 10, 290, 75,
+    fill="#784747",
+    outline=""
+)
+
+#This will create the brighter center of the projected light.
+innerLightBeam = alarmLight.create_polygon(
+    150, 40, 290, 25, 290, 60,
+    fill="#AA3535",
+    outline=""
+)
+
+#This will create the metallic base of the emergency alarm light.
+alarmLight.create_rectangle(
+    115, 75, 185, 90,
+    fill="#303030",
+    outline="black",
+    width=2
+)
+
+#This will create the red dome of the emergency alarm light.
+alarmLight.create_oval(
+    120, 10, 180, 65,
+    fill="#660000",
+    outline="#990000",
+    width=2
+)
+
+alarmLight.create_rectangle(
+    120, 37, 180, 75,
+    fill="#660000",
+    outline=""
+)
+
+#This will create the rotating light beam inside the red dome.
+alarmBeam = alarmLight.create_oval(
+    140, 20, 160, 65,
+    fill="#FF3030",
+    outline=""
+)
+alarmLight.pack(anchor="ne")
+#This variable will store the current rotation angle of the alarm light.
+alarmAngle = 0
+
+#This function will animate the rotating emergency alarm light.
+def rotateAlarm():
+    global alarmAngle
+
+    angle = math.radians(alarmAngle)
+
+    #Calculate the horizontal position and width of the rotating beam.
+    x = 150 + 19 * math.sin(angle)
+    beamWidth = 3 + 7 * abs(math.cos(angle))
+
+    #Update the position and width of the light beam.
+    alarmLight.coords(
+        alarmBeam,
+        x - beamWidth, 25,
+        x + beamWidth, 65
+    )
+
+    #This will calculate the direction of the projected light beam.
+    beamEnd = 150 + 140 * math.sin(angle)
+
+    #This will animate the outer projected light beam.
+    alarmLight.coords(
+        outerLightBeam,
+        150, 40,
+        beamEnd, 10,
+        beamEnd, 75
+    )
+
+    #This will animate the brighter center of the projected light.
+    alarmLight.coords(
+        innerLightBeam,
+        150, 40,
+        beamEnd, 25,
+        beamEnd, 60
+    )
+
+    #Advance the rotation angle.
+    alarmAngle = (alarmAngle + 5) % 360
+
+    #Repeat the animation every 20 milliseconds.
+    root.after(20, rotateAlarm)
+
+#This will start the rotating emergency alarm light.
+rotateAlarm()
+
+#This function will generate a custom science fiction emergency alarm sound.
+def generateAlarmSound():
+    sampleRate = 44100
+    duration = 1.5
+
+    with wave.open("emergency_alarm.wav", "w") as soundFile:
+        soundFile.setnchannels(1)
+        soundFile.setsampwidth(2)
+        soundFile.setframerate(sampleRate)
+
+        for i in range(int(sampleRate * duration)):
+            t = i / sampleRate
+
+            #This will generate the oscillating warning tone.
+            if t < 0.8:
+                frequency = 1200
+                modulation = 0.5 + 0.5 * math.sin(2 * math.pi * 25 * t)
+                sample = 10000 * modulation * math.sin(2 * math.pi * frequency * t)
+
+            #This will generate the high pitched electronic beep.
+            elif t < 1.1:
+                frequency = 1800
+                sample = 10000 * math.sin(2 * math.pi * frequency * t)
+
+            #This will create a brief pause between alarm cycles.
+            else:
+                sample = 0
+
+            soundFile.writeframes(struct.pack("<h", int(sample)))
+
+#This will generate the alarm sound file if it does not already exist.
+if not os.path.exists("emergency_alarm.wav"):
+    generateAlarmSound()
+#This will initialize the pygame audio mixer.
+pygame.mixer.init()
+
+#This will load the emergency alarm sound.
+alarmSound = pygame.mixer.Sound("emergency_alarm.wav")
+
+#This will set the volume of the emergency alarm to 30%.
+alarmSound.set_volume(0.3)
+
+#This will continuously play the emergency alarm sound.
+alarmSound.play(loops=-1)
+
+#This function will toggle the audible emergency alarm on and off.
+def silenceAlarm():
+    if alarmSound.get_num_channels() > 0:
+        alarmSound.stop()
+        alarmSilenceButton.config(text="ALARM ENABLE")
+    else:
+        alarmSound.play(loops=-1)
+        alarmSilenceButton.config(text="ALARM SILENCE")
+
+#This will create the emergency alarm silence button.
+alarmSilenceButton = tk.Button(
+    root,
+    text="ALARM SILENCE",
+    font=("Arial", 10, "bold"),
+    bg="#660000",
+    fg="white",
+    relief="raised",
+    bd=4,
+    command=silenceAlarm
+)
+
+alarmSilenceButton.pack(anchor="ne", pady=(0, 10))
 
 #This will create the recessed black monitor screen.
 screen = tk.Frame(root, bg="black", bd=8, relief="sunken")
